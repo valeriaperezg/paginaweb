@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+<meta http-equiv="Content-Language" content="es" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>INTERNET</title>
+
+<style type="text/css">
+.style1 {
+	text-align: center;
+	font-family: "Times New Roman";
+	font-size: 45pt;
+	background-color: #FF9999;
+	color: #FFFFFF;
+}
+.style2 { background-color: #FFCCCC; }
+.style3 { color: #CC0000; }
+.style4 { text-decoration: none; }
+a { color: #CC0000; }
+a:visited { color: #CC0000; }
+.style5 { color: #CC0000; font-size: xx-large; }
+
+/* PIE DE PAGINA */
+#pie {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	font-family: Arial;
+	font-size: large;
+	color: #CC0000;
+	padding: 10px;
+	border-top: 2px solid #FF9999;
+}
+
+/* CONTENEDOR IMAGEN */
+#contenedorImagen {
+	position: relative;
+	width: 1045px;
+	height: 677px;
+}
+
+/* FORO MUY PEQUEÑO */
+#foro {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	width: 200px;
+	background-color: #FFCCCC;
+	border: 1px solid #CC0000;
+	padding: 6px;
+	font-family: Arial;
+	font-size: 10px;
+}
+
+#foro h3 {
+	margin: 0 0 4px 0;
+	color: #CC0000;
+	text-align: center;
+	font-size: 12px;
+}
+
+#foro input, #foro textarea {
+	width: 100%;
+	margin-bottom: 4px;
+	font-size: 10px;
+}
+
+#foro textarea { resize: none; }
+
+#foro button {
+	width: 100%;
+	background-color: #CC0000;
+	color: white;
+	border: none;
+	padding: 3px;
+	font-size: 10px;
+	cursor: pointer;
+}
+
+#mensajes {
+	margin-top: 4px;
+	max-height: 90px;
+	overflow-y: auto;
+	background-color: #FFFFFF;
+	padding: 3px;
+	border: 1px solid #CC0000;
+}
+
+.mensaje {
+	border-bottom: 1px solid #FF9999;
+	margin-bottom: 3px;
+	padding-bottom: 3px;
+	font-size: 10px;
+}
+
+/* MENU DESPLEGABLE TIPOS DE TARJETA */
+.menu {
+	position: relative;
+	cursor: pointer;
+}
+
+.submenu {
+	display: none;
+	position: absolute;
+	left: 0;
+	top: 20px;
+	background-color: #FFCCCC;
+	border: 1px solid #CC0000;
+	padding: 5px;
+	width: 200px;
+	z-index: 100;
+}
+
+.submenu a {
+	display: block;
+	color: #CC0000;
+	text-decoration: none;
+	padding: 4px 0;
+	font-size: small;
+}
+
+.submenu a:hover {
+	background-color: #FF9999;
+}
+
+.menu:hover .submenu {
+	display: block;
+}
+.style6 {
+	line-height: 150%;
+}
+.style7 {
+	line-height: 100%;
+}
+</style>
+
+<script type="text/javascript">
+/* FECHA Y HORA */
+function actualizarHora() {
+	var ahora = new Date();
+	document.getElementById("fechaHora").innerHTML =
+		ahora.toLocaleDateString() + " - " + ahora.toLocaleTimeString();
+}
+
+/* FORO */
+function cargarMensajes() {
+	let mensajes = JSON.parse(localStorage.getItem("foroMensajes")) || [];
+	let contenedor = document.getElementById("mensajes");
+	contenedor.innerHTML = "";
+
+	mensajes.forEach(function(m) {
+		let div = document.createElement("div");
+		div.className = "mensaje";
+		div.innerHTML = "<strong>" + m.nombre + ":</strong><br />" + m.texto;
+		contenedor.appendChild(div);
+	});
+}
+
+function enviarMensaje(e) {
+	e.preventDefault();
+
+	let nombre = document.getElementById("nombre").value;
+	let texto = document.getElementById("duda").value;
+
+	if (nombre === "" || texto === "") return;
+
+	let mensajes = JSON.parse(localStorage.getItem("foroMensajes")) || [];
+	mensajes.push({ nombre: nombre, texto: texto });
+
+	localStorage.setItem("foroMensajes", JSON.stringify(mensajes));
+	document.getElementById("formForo").reset();
+	cargarMensajes();
+}
+
+/* AL CARGAR */
+window.onload = function () {
+	actualizarHora();
+	setInterval(actualizarHora, 1000);
+	cargarMensajes();
+
+	if (!localStorage.getItem("visitas")) {
+		localStorage.setItem("visitas", 1);
+	} else {
+		localStorage.setItem("visitas",
+			parseInt(localStorage.getItem("visitas")) + 1);
+	}
+
+	document.getElementById("contador").innerHTML =
+		"Visitas: " + localStorage.getItem("visitas");
+};
+</script>
+
+</head>
+
+<body>
+
+<table style="width: 1367px;" align="center">
+	<tr>
+		<td colspan="2" class="style1" style="height: 100px">
+			INTERNET
+		</td>
+	</tr>
+
+	<tr>
+		<td style="width: 307px;" valign="top">
+		<table class="style2" style="width: 307px; height: 514px;" cellspacing="16" cellpadding="0">
+			<tr>
+	<td style="width: 241px" class="style5">
+		<a href="index.htm" class="style4">INICIO</a>&nbsp;
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p><a href="definicion.htm" class="style4"><span class="style3">DEFINICIÓN</span></a></p>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p class="style7"><a href="historia.htm" class="style4"><span class="style3">HISTORIA</span></a></p>
+	</td>
+</tr>
+<tr>
+	<td class="style3">
+		<div class="menu">
+			<p class="style6">TIPOS DE TARJETA
+			</p>
+			<div class="submenu">
+				<a href="tarjeta_modem.htm">Tarjeta módem</a>
+				<a href="tarjeta_red.htm">Tarjeta de red</a>
+			</div>
+		</div>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p style="height: 19px">
+		<span class="style3">
+		<a class="style4" href="tipos_de_conexiones.htm">TIPOS DE CONEXIONES</a></span> </p>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p><a href="navegadores.htm" class="style4">
+		<span class="style3">NAVEGADORES</span></a> </p>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p><a href="protocolos.htm" class="style4"><span class="style3">PROTOCOLOS</span></a> </p>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p><a href="pagina_web.htm" class="style4"><span class="style3">PÁGINA WEB</span></a></p>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px" class="style3">
+		<p><a href="funcionalidad.htm" class="style4">
+		<span class="style3">FUNCIONALIDAD</span></a></p>
+	</td>
+</tr>
+<tr>
+	<td style="width: 241px; height: 60px;" class="style3">
+		<p><a href="privacidad_y_seguridad.htm" class="style4">
+		<span class="style3">PRIVACIDAD Y SEGURIDAD </span></a> </p>
+	</td>
+</tr>
+		</table>
+		</td>
+
+		<td valign="top">
+			<div id="contenedorImagen">
+				<img src="internet_raro_2.jpeg" width="1045" height="677" />
+
+				<div id="foro">
+					<h3>Foro</h3>
+					<form id="formForo" onsubmit="enviarMensaje(event)">
+						<input type="text" id="nombre" placeholder="Nombre" style="width: 96%" />
+						<textarea id="duda" rows="2" placeholder="Duda..." style="width: 97%"></textarea>
+						<button type="submit">Enviar</button>
+					</form>
+					<div id="mensajes"></div>
+				</div>
+			</div>
+		</td>
+	</tr>
+
+	<tr>
+		<td colspan="2">
+			<div id="pie">
+				<div id="contador">Visitas: 0</div>
+				<div id="fechaHora"></div>
+			</div>
+		</td>
+	</tr>
+</table>
+
+</body>
+</html>
